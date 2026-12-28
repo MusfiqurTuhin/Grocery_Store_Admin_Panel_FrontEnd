@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import Layout from './Layout';
 
-test('renders Layout', () => {
-  const expectedContents = 'Hello';
-  render(<Layout>{expectedContents}</Layout>);
-  expect(screen.queryByText(layoutContents)).toBeNull();
+test('renders its children inside the page layout', () => {
+  render(<Layout>Hello</Layout>, { wrapper: MemoryRouter });
+  expect(screen.getByText('Hello')).toBeInTheDocument();
 });
